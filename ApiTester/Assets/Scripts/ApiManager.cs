@@ -14,7 +14,7 @@ public class ApiManager : MonoBehaviour
     private HttpRequestHandler _handler;
 
     private PacketEncryption _encryption = new ();
-
+    private AuthController _authController = new();
     public void SendRequest(
         string url, 
         HTTP_METHOD httpMethod, 
@@ -39,5 +39,15 @@ public class ApiManager : MonoBehaviour
                 
             onResult?.Invoke(response);
         }));
+    }
+
+    public async void StartLogin(PLATFORM platformType, Action<string> onResult)
+    {
+        var token = await _authController.SignInAsync(platformType);
+        var loginRequestStr = $@"{{
+    ""PlatformCode"":{(int)platformType},
+    ""UserCode"":""{token}""
+}}";
+        onResult?.Invoke(loginRequestStr);
     }
 }

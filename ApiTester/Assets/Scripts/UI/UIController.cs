@@ -33,6 +33,7 @@ public class UIController : MonoBehaviour
     void Start()
     {
         _sendButton.onClick.AddListener(OnClickedSendButton);
+        _loginButton.onClick.AddListener(OnClickedLoginButton);
     }
 
     public void OnClickedSendButton()
@@ -84,10 +85,27 @@ public class UIController : MonoBehaviour
         
     }
 
+    public void OnClickedLoginButton()
+    {
+        //ÇÃ·§Æû
+        var platform = _platformDropdown.value switch
+        {
+            0 => PLATFORM.GOOGLE,
+            1 => PLATFORM.APPLE,
+            2 => PLATFORM.GUEST
+        };
+        ApiManager.Instance.StartLogin(platform, ChangeRequestText);
+    }
+
     public void ChangeResponseText(string response)
     {
         var result = ParseJsonFormat(response);
         _resultInputField.text = result;
+    }
+
+    public void ChangeRequestText(string request)
+    {
+        _sendStrInputField.text = request;
     }
 
     private string ParseJsonFormat(string body)
